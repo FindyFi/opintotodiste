@@ -114,6 +114,19 @@ The image that gets deployed is built from this repository's `Dockerfile`, outsi
 must commit the updated lockfile. It is also what pins the exact `koski2openbadge` commit that goes
 into the image. CI builds the image on every pull request to catch both.
 
+## Keeping dependencies current
+
+Whenever you change code, update the dependencies too, as a commit of its own, so the history
+shows which change broke what:
+
+- After rebasing on `main`, run `npm outdated`, then `npm update` for what fits the ranges in
+  `package.json`. Move pinned or major versions on purpose (`npm install --save-exact <pkg>@latest`
+  for the pinned ones) and read what they changed. Commit `package.json` and `package-lock.json`.
+- Run the full suite. If an upgrade breaks something you can't fix within the task, leave that one
+  package where it was and say so in the commit message or the pull request.
+- Do the same in `oid4vci-issuer` when you work there, and note user-visible effects in `CHANGELOG.md`.
+- Dependabot still opens its monthly pull requests; this keeps them small.
+
 ## Releasing
 
 Bump `version` in `package.json`, move the `CHANGELOG.md` entries out of `## [Unreleased]`, and tag

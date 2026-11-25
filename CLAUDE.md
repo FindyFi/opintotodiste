@@ -42,6 +42,8 @@ issue or a pull request instead (see `CONTRIBUTING.md`).
   and issuers). Find your own by the port you chose; never `pkill` by name.
 - Subagents don't ask the user or merge. They report back to the chat that
   spawned them, and that chat does the steps below.
+- Update dependencies as part of every code change, as its own commit (see "Keeping
+  dependencies current" in `CONTRIBUTING.md`). Skip it for doc-only changes.
 
 ## Verify
 
