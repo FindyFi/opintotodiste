@@ -9,6 +9,10 @@ version to pin.
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies updated within their ranges (`@simplewebauthn/server` 14.1, `dotenv` and others).
+
 ## [0.0.17] - 2026-12-06
 
 No schema changes and no new env vars. Needs no new oid4vci-issuer version. The app and the
