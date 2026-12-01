@@ -9,6 +9,10 @@ version to pin.
 
 ## [Unreleased]
 
+### Changed
+
+- Wallet guide: Procivis One listed again.
+
 ## [0.0.15] - 2026-11-25
 
 No schema changes and no new env vars. Needs no new oid4vci-issuer version. The app and the
