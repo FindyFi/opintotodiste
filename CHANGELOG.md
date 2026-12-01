@@ -9,6 +9,10 @@ version to pin.
 
 ## [Unreleased]
 
+## [0.0.16] - 2026-12-01
+
+No schema changes and no new env vars. Needs no new oid4vci-issuer version.
+
 ### Changed
 
 - Wallet guide: Procivis One listed again.
