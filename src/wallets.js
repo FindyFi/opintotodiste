@@ -40,13 +40,12 @@ export const WALLETS = [
     appStore: 'https://apps.apple.com/app/id6449846111',
     googlePlay: 'https://play.google.com/store/apps/details?id=id.paradym.wallet',
   },
-  // Procivis One left out of the guide for now (user, 2026-11-10).
-  // {
-  //   name: 'Procivis One',
-  //   group: 'eudi',
-  //   appStore: 'https://apps.apple.com/app/id6480111491',
-  //   googlePlay: 'https://play.google.com/store/apps/details?id=ch.procivis.one.wallet.trial',
-  // },
+  {
+    name: 'Procivis One',
+    group: 'eudi',
+    appStore: 'https://apps.apple.com/app/id6480111491',
+    googlePlay: 'https://play.google.com/store/apps/details?id=ch.procivis.one.wallet.trial',
+  },
   {
     name: 'Talao',
     group: 'eudi',
