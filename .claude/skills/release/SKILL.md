@@ -1,7 +1,12 @@
+# Release skill
+
 ---
 name: release
+
 description: Cut a release, wait for green CI, build the image, open the deploy PR, and give the manual apply commands
+
 ---
+
 1. Check that CHANGELOG has an entry for the new version, and bump versions in all package files.
 2. Run the full test suite and the secret scan. Stop on any failure.
 3. Commit (-m), tag vX.Y.Z, push the commit and tag.
