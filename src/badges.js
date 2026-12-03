@@ -66,8 +66,8 @@ export function toVcdm2Credential({ credentialSubject, awardedOn, validUntil }, 
 // understand better than VCDM 2.0: flat claims identified by `vct`, with no
 // JSON-LD (`@context`, `type`) and no credentialSubject wrapper. Still
 // unsigned; oid4vci-issuer adds `iss`, `iat` and `cnf`.
-// Claim names follow the shared Open Badge type v3,
-// https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json,
+// Claim names follow the shared Open Badge type 4.0.0 (the same as v3),
+// https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json,
 // where the top level describes the holder, as in OpenID Connect: `name` is
 // the holder's full name, so the credential's own name (the achievement's) is
 // `credentialName`. The holder's name also travels as Open Badges'
