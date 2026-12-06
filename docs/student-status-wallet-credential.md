@@ -34,10 +34,11 @@ later, it becomes a new version of this type.
 
 ## The type
 
-- **vct:** `https://openbadge.digicredential.eu/credentials/student-status/v2/StudentStatusVCT.json` (v2, pinned by
-  `vct#integrity` `sha256-LCNGd4nH8InYuE9Pw3LFC3N75L6sBuH5XkLa8lcGVss=`; new student statuses go to wallets
-  with it. The v1 type stays valid for statuses already issued; v1 and v2 differ only in descriptions and
-  the `institution_id` label), published from
+- **vct:** `https://openbadge.digicredential.eu/credentials/student-status/3.1.0/StudentStatusVCT.json` (3.1.0, pinned by
+  `vct#integrity` `sha256-4bSFE0xuUgu9VUmGhtWvMA7U6anY/hjRuD3XYDF6Kns=`; new student statuses go to wallets
+  with it. 3.0.0 is v2 under a SemVer URL, with the same content; 3.1.0 lets `start_date` be selectively
+  disclosed. The v1, v2 and 3.0.0 types stay valid for
+  statuses already issued; v1 and v2 differ only in descriptions and the `institution_id` label), published from
   openbadge-vct like the Open Badge VCT (frozen once released, `vct#integrity` pinned, the CI checks extended to
   it). It sits in a directory of its own, because `credentials/v1` and `v2` are versions of the Open Badge
   type. No `extends`: this isn't an Open Badge profile.
@@ -79,7 +80,7 @@ The record is K3's (`credentialSubject` with `achievement.creator`, the alignmen
 | `education_type` | `lukiokoulutus` | the `opiskeluoikeudentyyppi` alignment's `targetCode` | no |
 | `education_type_name` | `Lukiokoulutus` | its `targetName` | no |
 | `programme` | `Lukion oppimäärä` | `achievement.fieldOfStudy` | **yes** |
-| `start_date` | `2024-08-08` | `activityStartDate` (date only) | no |
+| `start_date` | `2024-08-08` | `activityStartDate` (date only) | **yes** (from 3.1.0) |
 | `expiry_date` | `2027-06-05` | the record's `validUntil`, as a date in Finnish time | no |
 | `issuance_date` | `2026-10-20` | the signing date ("as of"), in Finnish time | no |
 | `issuing_country` | `FI` | constant | no |
@@ -95,9 +96,10 @@ Why these choices:
 - **`expiry_date` and `issuance_date` as well as `exp` and `iat`.** Wallets render JWT times poorly or not at
   all, and an SVG card can only show claims. The PID does the same. The issuer still sets `exp` and `iat` from
   the same values, and `exp` is the one that counts.
-- **What is disclosable:** whatever identifies the person (`sub`, the name, the birth date) or where they study
-  (the institution, the programme). The level, the type, the status and the dates are always shown. A verifier
-  can then check "enrolled at the second level until June 2027" without learning who or where. A shop that
+- **What is disclosable:** whatever identifies the person (`sub`, the name, the birth date), where they study
+  (the institution, the programme) and since when (`start_date`, from 3.1.0). The level, the type, the status
+  and the expiry and issuance dates are always shown. A verifier can then check "enrolled at the second level
+  until June 2027" without learning who or where, or how long the student has studied. A shop that
   needs to match the person with an ID asks for the name too, and the wallet asks the holder.
 - **Machine-readable level:** the Statistics Finland level is the only one every education code has (see K3).
   `education_type` tells a lukio pupil from a vocational student at the same level. Higher education's VIRTA type
@@ -181,8 +183,9 @@ every language. The VCT has no way to label a value, so the label carries the me
 ## Decisions (user, 2026-10-21)
 
 1. PID-style snake_case claim names, as above.
-2. Disclosable: the identity (`sub`, the name, `birthdate`), the institution and the programme. The level, the
-   type, the status and the dates are always shown.
+2. Disclosable: the identity (`sub`, the name, `birthdate`), the institution and the programme. (Changed
+   2026-12-06: `start_date` is disclosable too, with Student status VCT 3.1.0.) The level, the
+   type, the status, `expiry_date` and `issuance_date` are always shown.
 3. `birthdate` is included, disclosable.
 4. `institution_code` (the school number) is added in K5: koski2openbadge puts it in
    `achievement.creator.otherIdentifier`.

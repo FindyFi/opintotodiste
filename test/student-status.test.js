@@ -260,7 +260,7 @@ describe('the student status as its own wallet type', needsPostgres, () => {
       expiry_date: '2099-06-05',
       issuing_country: 'FI',
     })
-    assert.deepEqual(body.disclosable, ['sub', 'given_name', 'family_name', 'birthdate', 'institution_name', 'institution_id', 'institution_code', 'programme'])
+    assert.deepEqual(body.disclosable, ['sub', 'given_name', 'family_name', 'birthdate', 'institution_name', 'institution_id', 'institution_code', 'programme', 'start_date'])
 
     // Other badges still go as Open Badges.
     assert.equal((await client.json(`/credentials/${course.ref}/offer`, { method: 'POST' })).status, 200)

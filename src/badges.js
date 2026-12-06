@@ -66,8 +66,8 @@ export function toVcdm2Credential({ credentialSubject, awardedOn, validUntil }, 
 // understand better than VCDM 2.0: flat claims identified by `vct`, with no
 // JSON-LD (`@context`, `type`) and no credentialSubject wrapper. Still
 // unsigned; oid4vci-issuer adds `iss`, `iat` and `cnf`.
-// Claim names follow the shared Open Badge type v3,
-// https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json,
+// Claim names follow the shared Open Badge type 4.0.0 (the same as v3),
+// https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json,
 // where the top level describes the holder, as in OpenID Connect: `name` is
 // the holder's full name, so the credential's own name (the achievement's) is
 // `credentialName`. The holder's name also travels as Open Badges'
@@ -191,10 +191,11 @@ export function toStudentStatusClaims({ credentialSubject, awardedOn, validUntil
   }
 }
 
-// Who the student is and where they study are disclosable. The level, the
-// type, the status and the dates are always shown, so "enrolled at the second
-// level until June 2027" can be proven without them.
-const STUDENT_STATUS_DISCLOSABLE = ['sub', 'given_name', 'family_name', 'birthdate', 'institution_name', 'institution_id', 'institution_code', 'programme']
+// Who the student is, where they study and since when are disclosable. The
+// level, the type, the status and the expiry are always shown, so "enrolled at
+// the second level until June 2027" can be proven without them. `start_date` is
+// disclosable from Student status VCT 3.1.0 on.
+const STUDENT_STATUS_DISCLOSABLE = ['sub', 'given_name', 'family_name', 'birthdate', 'institution_name', 'institution_id', 'institution_code', 'programme', 'start_date']
 
 export function studentStatusDisclosable(claims) {
   return STUDENT_STATUS_DISCLOSABLE.filter((claim) => claim in claims)

@@ -9,6 +9,24 @@ version to pin.
 
 ## [Unreleased]
 
+No schema changes and no new env vars. Needs no new oid4vci-issuer version. The app and the
+issuer configuration must be deployed together: the app's `OID4VCI_CREDENTIAL_VCT` and
+`OID4VCI_STUDENT_STATUS_VCT` must equal the issuer's `vct` for `OpenBadgeCredentialSdJwtVc` and
+`StudentStatusSdJwtVc`.
+
+### Changed
+
+- Wallet credentials use the shared types' SemVer URLs: Open Badge VCT 4.0.0
+  (`.../credentials/4.0.0/OpenBadgeVCT.json`, `vct#integrity`
+  `sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=`) and Student status VCT 3.1.0
+  (`.../credentials/student-status/3.1.0/StudentStatusVCT.json`, `vct#integrity`
+  `sha256-4bSFE0xuUgu9VUmGhtWvMA7U6anY/hjRuD3XYDF6Kns=`). Open Badge 4.0.0 has the same content
+  as v3; Student status 3.1.0 is v2 except that `start_date` may be selectively disclosed. The issuer configuration in
+  `docker-compose.yml` and the defaults in `.env.example` changed to match; deployments set both
+  in their own tfvars. Credentials already issued with earlier versions stay valid.
+- A student status's `start_date` is selectively disclosable, so the holder can prove enrolment
+  without telling how long they have studied. The expiry and issuance dates are still always shown.
+
 ## [0.0.16] - 2026-12-01
 
 No schema changes and no new env vars. Needs no new oid4vci-issuer version.
