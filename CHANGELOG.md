@@ -9,6 +9,8 @@ version to pin.
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-06
+
 No schema changes and no new env vars. Needs no new oid4vci-issuer version. The app and the
 issuer configuration must be deployed together: the app's `OID4VCI_CREDENTIAL_VCT` and
 `OID4VCI_STUDENT_STATUS_VCT` must equal the issuer's `vct` for `OpenBadgeCredentialSdJwtVc` and
