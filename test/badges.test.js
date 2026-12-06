@@ -452,9 +452,9 @@ describe('toStudentStatusClaims', () => {
     assert.equal(studentStatusDisclosable(claims).length, 0)
   })
 
-  test('discloses who and where, not the level, the status or the dates', () => {
+  test('discloses who, where and since when, not the level, the status or the expiry', () => {
     const claims = toStudentStatusClaims(STATUS, { vct: STATUS_VCT, henkilö: { etunimet: 'T', sukunimi: 'O', syntymäaika: '2008-03-14' } })
-    assert.deepEqual(studentStatusDisclosable(claims), ['sub', 'given_name', 'family_name', 'birthdate', 'institution_name', 'institution_id', 'institution_code', 'programme'])
+    assert.deepEqual(studentStatusDisclosable(claims), ['sub', 'given_name', 'family_name', 'birthdate', 'institution_name', 'institution_id', 'institution_code', 'programme', 'start_date'])
   })
 
   test('needs its vct', () => {
