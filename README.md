@@ -104,7 +104,7 @@ The compose file gives the issuer a `display` (`OID4VCI_ISSUER_METADATA`: "Opint
 OID4VCI_ISSUER_REPO="<path to your oid4vci-issuer checkout>"
 node "$OID4VCI_ISSUER_REPO/scripts/federation-metadata.js" --write .env
 docker compose up -d --build oid4vci-issuer
-curl -s http://localhost:4007/.well-known/openid-federation | cut -d. -f2 | base64 -d 2>/dev/null | jq .
+curl -sSf http://localhost:4007/.well-known/openid-federation | jq -R 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson'
 ```
 
 (`OID4VCI_ISSUER_REPO` is only a shell variable for these commands; nothing reads it.) A 404 from the `curl` means the running issuer image doesn't have federation support yet, because Compose built it from GitHub `main`: build it from your checkout instead, as described above. A `FEDERATION_*` variable exported in your shell overrides `.env`.
