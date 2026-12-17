@@ -9,6 +9,10 @@ version to pin.
 
 ## [Unreleased]
 
+## [0.0.18] - 2026-12-17
+
+No schema changes and no new env vars. Needs no new oid4vci-issuer version.
+
 ### Changed
 
 - Dependencies updated within their ranges (`@simplewebauthn/server` and `@simplewebauthn/browser`
