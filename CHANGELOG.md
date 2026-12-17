@@ -11,7 +11,8 @@ version to pin.
 
 ### Changed
 
-- Dependencies updated within their ranges (`@simplewebauthn/server` 14.1, `dotenv` and others).
+- Dependencies updated within their ranges (`@simplewebauthn/server` and `@simplewebauthn/browser`
+  14.2, `translate-element` 4.0.1, `dotenv` and others).
 
 ## [0.0.17] - 2026-12-06
 
