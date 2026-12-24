@@ -9,6 +9,11 @@ version to pin.
 
 ## [Unreleased]
 
+### Added
+
+- `npm run stats` prints usage counts (users registered and active, Koski imports, saved
+  credentials, collections, share links) from the database. Read-only; stores nothing new.
+
 ## [0.0.18] - 2026-12-17
 
 No schema changes and no new env vars. Needs no new oid4vci-issuer version.
