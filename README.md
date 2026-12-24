@@ -133,6 +133,18 @@ Without Docker (after `npm install`, with `.env` configured and Postgres/signing
 npm start
 ```
 
+### Usage statistics
+
+`npm run stats` prints how many users have registered and been active in the last 7 and 30
+days, and how many Koski imports, saved credentials, collections and share links there are, for
+the database `DATABASE_URL` points at (from the environment or `.env`). Add `-- --json` for JSON.
+It only reads, and prints counts only, never who. In a deployed container, where the
+environment is already set, run `node scripts/stats.js`.
+
+The counts are what the database holds now: accounts unused for six months are deleted with
+everything they own, so they show the current state, not lifetime totals. Wallet deliveries,
+downloads and opened share links are not recorded, so they can't be counted.
+
 ## Features
 
 - **Koski import** — fetches a person's study records from the Koski API and converts them into draft Open Badges.
