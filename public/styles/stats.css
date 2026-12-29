@@ -1,0 +1,10 @@
+/* /stats: the usage counts (src/views/stats.js). */
+.page-stats main { display: flex; flex-direction: column; gap: 24px; }
+.stats-table { border-collapse: collapse; max-width: 46rem; font-variant-numeric: tabular-nums; }
+.stats-table th, .stats-table td { padding: 6px 12px; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.stats-table th[scope="row"], .stats-table th[scope="rowgroup"] { text-align: left; font-weight: 600; }
+.stats-table thead th, .stats-table td { text-align: right; }
+.stats-table thead th { font-weight: 500; font-size: .9rem; }
+.stats-sub th[scope="row"] { padding-left: 28px; font-weight: 400; }
+.stats-group th { padding-top: 18px; }
+.stats-note { max-width: 46rem; font-size: .95rem; }

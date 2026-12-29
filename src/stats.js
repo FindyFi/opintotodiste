@@ -1,10 +1,33 @@
-// Usage counts for `npm run stats` (scripts/stats.js). Counts only, never who:
+// Usage counts for `npm run stats` (scripts/stats.js) and GET /stats (index.js,
+// behind STATS_TOKEN). Counts only, never who:
 // nothing here returns an id, a name or a credential. Everything is read from
 // the tables the service already keeps, so the numbers are a snapshot of what
 // exists now; accounts unused for UNUSED_ACCOUNT_MONTHS are deleted with all
 // they own (src/retention.js) and drop out of every count.
 
+import { createHash, timingSafeEqual } from 'node:crypto'
+
 import { UNUSED_ACCOUNT_MONTHS } from './retention.js'
+
+/**
+ * Whether an Authorization header carries `token`: `Bearer <token>`, or Basic
+ * with the token as the password and any user name, so that a browser can ask
+ * for it with its own login prompt. Compared as hashes in constant time.
+ */
+export function statsAuthorized(authorization, token) {
+  if (!token) return false
+  const match = /^(Bearer|Basic) +(\S+)$/i.exec(authorization ?? '')
+  if (!match) return false
+  let given = match[2]
+  if (match[1].toLowerCase() === 'basic') {
+    const decoded = Buffer.from(given, 'base64').toString('utf8')
+    const colon = decoded.indexOf(':')
+    if (colon < 0) return false
+    given = decoded.slice(colon + 1)
+  }
+  const digest = (value) => createHash('sha256').update(value).digest()
+  return timingSafeEqual(digest(given), digest(token))
+}
 
 export const WINDOWS_DAYS = [7, 30]
 
