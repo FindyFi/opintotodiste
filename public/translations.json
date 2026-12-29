@@ -526,5 +526,71 @@
   },
   "Uusi linkki": {
     "en": "New link"
+  },
+  "Käyttötilastot – Opintotodiste": {
+    "en": "Usage statistics – Study credential"
+  },
+  "Käyttötilastot": {
+    "en": "Usage statistics"
+  },
+  "Käyttäjät": {
+    "en": "Users"
+  },
+  "rekisteröityneet": {
+    "en": "registered"
+  },
+  "aktiiviset (kirjautuneet tai rekisteröityneet)": {
+    "en": "active (signed in or registered)"
+  },
+  "tuoneet Koski-tietonsa": {
+    "en": "imported their Koski data"
+  },
+  "tallentaneet todisteita": {
+    "en": "saved credentials"
+  },
+  "luoneet kokoelmia": {
+    "en": "created collections"
+  },
+  "luoneet jakolinkkejä": {
+    "en": "created share links"
+  },
+  "Pääsyavaimet": {
+    "en": "Passkeys"
+  },
+  "Tallennetut todisteet": {
+    "en": "Saved credentials"
+  },
+  "Kokoelmat": {
+    "en": "Collections"
+  },
+  "joissa on todisteita": {
+    "en": "not empty"
+  },
+  "Jakolinkit": {
+    "en": "Share links"
+  },
+  "kokoelmaan": {
+    "en": "to a collection"
+  },
+  "yhteen todisteeseen": {
+    "en": "to one credential"
+  },
+  "yhteensä": {
+    "en": "total"
+  },
+  "viimeiset 7 päivää": {
+    "en": "last 7 days"
+  },
+  "viimeiset 30 päivää": {
+    "en": "last 30 days"
+  },
+  "Luvut kertovat, mitä tietokannassa on nyt. Tili, jota ei ole käytetty kuuteen kuukauteen, poistetaan kaikkine tietoineen.": {
+    "en": "The numbers show what the database holds now. An account unused for six months is deleted with everything it holds."
+  },
+  "Tilastot näkyvät vain tilastojen tunnuksella.": {
+    "en": "The statistics are shown only with the statistics token."
+  },
+  "Tilastoja ei voitu hakea juuri nyt.": {
+    "en": "The statistics couldn't be read just now."
   }
 }

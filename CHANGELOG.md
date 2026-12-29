@@ -13,6 +13,9 @@ version to pin.
 
 - `npm run stats` prints usage counts (users registered and active, Koski imports, saved
   credentials, collections, share links) from the database. Read-only; stores nothing new.
+- `GET /stats` serves the same counts, as JSON or as a page, when the new optional secret
+  `STATS_TOKEN` is set: a bearer token, or the password of the page's Basic login. Without it,
+  `/stats` is 404. Deployments that want it add `STATS_TOKEN` to their secrets.
 
 ## [0.0.18] - 2026-12-17
 

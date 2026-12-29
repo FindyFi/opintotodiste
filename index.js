@@ -13,6 +13,7 @@ import { createOffer, offerStatuses } from './src/oid4vci.js'
 import { UserError, userErrorBody } from './src/user-error.js'
 import { pool, runSchema } from './src/db.js'
 import { scheduleUnusedAccountSweep } from './src/retention.js'
+import { collectStats, statsAuthorized } from './src/stats.js'
 import * as auth from './src/auth.js'
 import * as collections from './src/collections.js'
 import * as koskiImports from './src/koski-imports.js'
@@ -949,6 +950,34 @@ app.get('/.well-known/did.json', async (req, res) => {
   if (!doc) return res.sendStatus(404)
   res.set({ 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=300' }).json(doc)
 })
+
+// The usage counts of `npm run stats` for the team (#91), where production has
+// no shell: JSON for scripts, a page for browsers (Accept: text/html). Only
+// with STATS_TOKEN set; without it this is any unknown address. The token is a
+// bearer token, or the password of a Basic login so a browser can prompt for
+// it. Limited per IP like the other routes worth guessing at.
+const statsLimit = rateLimit({ windowMs: FIVE_MINUTES, max: 30 })
+app.get(
+  '/stats',
+  (req, res, next) => next(process.env.STATS_TOKEN ? undefined : 'route'),
+  statsLimit,
+  async (req, res) => {
+    res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' })
+    const html = req.accepts(['json', 'html']) === 'html'
+    if (!statsAuthorized(req.get('authorization'), process.env.STATS_TOKEN)) {
+      res.set('WWW-Authenticate', 'Basic realm="stats", charset="UTF-8"')
+      return html ? res.status(401).send(views.statsPage()) : refuse(res, 401, 'Tilastot näkyvät vain tilastojen tunnuksella.')
+    }
+    let stats
+    try {
+      stats = await collectStats(pool)
+    } catch (err) {
+      return sendError(res, err, { what: 'Reading the usage counts', fallback: 'Tilastoja ei voitu hakea juuri nyt.', status: 503 })
+    }
+    if (html) return res.send(views.statsPage(stats))
+    res.json(stats)
+  }
+)
 
 // Any other address: a page, not Express's English "Cannot GET".
 app.use((req, res) => {

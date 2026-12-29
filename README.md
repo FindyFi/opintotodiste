@@ -138,8 +138,19 @@ npm start
 `npm run stats` prints how many users have registered and been active in the last 7 and 30
 days, and how many Koski imports, saved credentials, collections and share links there are, for
 the database `DATABASE_URL` points at (from the environment or `.env`). Add `-- --json` for JSON.
-It only reads, and prints counts only, never who. In a deployed container, where the
-environment is already set, run `node scripts/stats.js`.
+It only reads, and prints counts only, never who.
+
+A running app serves the same counts at `/stats` when `STATS_TOKEN` is set (without it, `/stats`
+is 404). Scripts get JSON with the token as a bearer token:
+
+```sh
+curl -H "Authorization: Bearer $STATS_TOKEN" https://<host>/stats
+```
+
+A browser gets a page (Finnish, with English like the rest of the UI) after its login prompt: any
+user name, the token as the password. Wrong or missing tokens get a 401, and the requests are
+rate-limited per IP. Use a long random token, for example `openssl rand -base64 32`; in a
+deployment it is a secret like `SESSION_SECRET`.
 
 The counts are what the database holds now: accounts unused for six months are deleted with
 everything they own, so they show the current state, not lifetime totals. Wallet deliveries,
@@ -171,6 +182,7 @@ missing `required` variable; `secret` ones belong in a secret store, not plain d
 | `OID4VCI_CREDENTIAL_CONFIGURATION_ID` | Credential configuration requested for wallet offers (default `OpenBadgeCredentialSdJwt`; Compose uses `OpenBadgeCredentialSdJwtVc`) |
 | `OID4VCI_CREDENTIAL_VCT` | The `vct` of a `dc+sd-jwt` configuration. When set, wallet offers carry flat SD-JWT VC claims; when unset, a VCDM 2.0 VC |
 | `OID4VCI_CREDENTIAL_ISSUER_ID` | Only without `OID4VCI_CREDENTIAL_VCT`: issuer URL written as `issuer.id` into VCDM 2.0 wallet credentials. Must equal the oid4vci-issuer's SD-JWT issuer URL (origin only) |
+| `STATS_TOKEN` | Optional secret: turns on `/stats`, the usage counts (see [Usage statistics](#usage-statistics)) |
 
 ## Tests
 

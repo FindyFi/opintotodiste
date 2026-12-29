@@ -30,6 +30,7 @@ export const APP_ENV_KEYS = [
   'OID4VCI_STUDENT_STATUS_VCT',
   'OID4VCI_STUDENT_STATUS_CONFIGURATION_ID',
   'PGPASSWORD',
+  'STATS_TOKEN',
 ]
 
 export function cleanEnv() {
