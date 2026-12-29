@@ -193,6 +193,9 @@ describe('npm run stats', needsPostgres, () => {
       assert.match(html, /<h1 lang="fi">Käyttötilastot<\/h1>/)
       assert.match(html, /<th scope="row"><span lang="fi">rekisteröityneet<\/span><\/th><td>5<\/td><td>1<\/td><td>2<\/td>/)
       assert.match(html, /<meta name="robots" content="noindex">/)
+      assert.doesNotMatch(html, /class="site-nav"/)
+      assert.match(html, /<a class="brand" href="\/">/)
+      assert.match(html, /<a href="\/policy">/)
     })
 
     test('without the token asks for a login, in Finnish, and shows no counts', async () => {

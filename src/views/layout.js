@@ -53,18 +53,20 @@ ${['base', ...styles].map((name) => `<link rel="stylesheet" href="/styles/${name
 // translate-element sits outside #authNav, so auth.js's re-renders never wipe
 // the language switcher. `current` marks the site-nav link of the page being
 // shown. Kokoelmani is always listed: signed out, its page asks to sign in.
+// Without `nav` the site nav is left out, for a page that isn't part of the
+// site's own navigation (/stats); its grid area then stays empty.
 const SITE_NAV = [
   { id: 'collections', href: '/my/collections', text: 'Kokoelmani' },
   { id: 'employer', href: '/employer', text: 'Työnantajalle' },
   { id: 'verify', href: '/verify', text: 'Tarkasta todiste' },
 ]
 
-export function header({ auth = true, current = '' } = {}) {
+export function header({ auth = true, current = '', nav = true } = {}) {
   return `<header class="topbar">
   <a class="brand" href="/">${BADGE_ICON}<span lang="fi">Opintotodiste</span></a>
-  <nav class="site-nav" aria-label="Sivusto">${SITE_NAV.map(
+  ${nav ? `<nav class="site-nav" aria-label="Sivusto">${SITE_NAV.map(
     ({ id, href, text }) => `<a href="${href}"${id === current ? ' aria-current="page"' : ''}><span lang="fi">${text}</span></a>`
-  ).join('')}</nav>
+  ).join('')}</nav>` : ''}
   ${auth ? '<div id="authNav" class="auth-nav"></div>' : '<div class="auth-nav"></div>'}
   <translate-element persist src="/translations.json"></translate-element>
 </header>${

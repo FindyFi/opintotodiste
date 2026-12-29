@@ -2,10 +2,11 @@ import { esc, head, header, footer } from './layout.js'
 import { WINDOWS_DAYS } from '../stats.js'
 
 // /stats: the usage counts of src/stats.js for the team, behind STATS_TOKEN
-// (index.js). Without `stats` it is the page a browser shows when the login
-// prompt is cancelled. Finnish, with the English in translations.json; the
-// labels are built into the rows at run time, so test/stats.test.js checks
-// that each one is in the dictionary.
+// (index.js). A page of its own, not part of the site: no site nav, only the
+// brand's link home and the footer. Without `stats` it is the page a browser
+// shows when the login prompt is cancelled. Finnish, with the English in
+// translations.json; the labels are built into the rows at run time, so
+// test/stats.test.js checks that each one is in the dictionary.
 
 export const STATS_LABELS = {
   users: 'Käyttäjät',
@@ -75,7 +76,7 @@ export function statsPage(stats = null) {
 ${head('<title lang="fi">Käyttötilastot – Opintotodiste</title>\n<meta name="robots" content="noindex">', ['policy', 'stats'])}
 </head>
 <body class="page-stats">
-${header({ auth: false })}
+${header({ auth: false, nav: false })}
 
 <main class="policy">
   <h1 lang="fi">Käyttötilastot</h1>
