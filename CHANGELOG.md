@@ -9,6 +9,11 @@ version to pin.
 
 ## [Unreleased]
 
+## [0.0.19] - 2026-12-30
+
+No schema changes. One new optional secret env var, `STATS_TOKEN`; without it the app behaves as
+before. Needs no new oid4vci-issuer version.
+
 ### Added
 
 - `npm run stats` prints usage counts (users registered and active, Koski imports, saved
@@ -16,6 +21,11 @@ version to pin.
 - `GET /stats` serves the same counts, as JSON or as a page, when the new optional secret
   `STATS_TOKEN` is set: a bearer token, or the password of the page's Basic login. Without it,
   `/stats` is 404. Deployments that want it add `STATS_TOKEN` to their secrets.
+
+### Changed
+
+- Dependencies updated within their ranges (transitive only: `html-entities` 2.6.3,
+  `get-intrinsic` 1.3.2, `iconv-lite` 0.7.4 and others).
 
 ## [0.0.18] - 2026-12-17
 
